@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SF PRATAS | Catálogo Digital de Joias em Prata 925</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Google: Playfair Display (Títulos) e Plus Jakarta Sans (Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        silver: {
+                            50: '#FAFAFA',
+                            100: '#F1F3F6',
+                            200: '#E2E6EC',
+                            300: '#CBD2DC',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        },
+                        graphite: '#1C1C1E',
+                        whatsapp: '#25D366',
+                        whatsappDark: '#1EBE5D'
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(28, 28, 30, 0.05)',
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
+                        'float': '0 12px 28px -4px rgba(15, 23, 42, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ajustes sutis de rolagem e transição */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAFAFA;
+            color: #1C1C1E;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Ocultar barra de rolagem horizontal nos filtros mantendo funcionalidade */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Efeito de brilho metálico sutil no emblema */
+        .silver-shimmer {
+            background: linear-gradient(135deg, #2C3E50 0%, #52687A 50%, #2C3E50 100%);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-silver-200 selection:text-silver-900">
+
+    <!-- Notificação Toast (Feedback visual ao adicionar item) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[90%] max-w-sm"></div>
+
+    <!-- Cabeçalho Elegante -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-silver-200/80 sticky top-0 z-30 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4">
+            <!-- Topo: Logo e Botão Rápido da Sacola no Desktop -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                <div class="text-center sm:text-left">
+                    <div class="inline-flex items-center gap-2 justify-center sm:justify-start">
+                        <span class="w-6 h-[1px] bg-silver-400"></span>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-silver-500 font-medium">Joalheria Autoral</span>
+                        <span class="w-6 h-[1px] bg-silver-400"></span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-wider text-graphite mt-0.5">
+                        SF PRATAS
+                    </h1>
+                    <p class="text-xs sm:text-sm text-silver-500 font-light tracking-wide mt-0.5">
+                        Joias em Prata 925 &bull; Brilho que eterniza momentos
+                    </p>
+                </div>
+
+                <!-- Selo de Garantia e Atalho Sacola (Desktop) -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <div class="flex items-center gap-2 text-xs text-silver-600 bg-silver-50 px-3.5 py-2 rounded-full border border-silver-200/70">
+                        <i data-lucide="award" class="w-4 h-4 text-graphite"></i>
+                        <span>Garantia Vitalícia Prata 925</span>
+                    </div>
+                    <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2.5 bg-graphite hover:bg-silver-800 text-white px-4 py-2.5 rounded-full text-sm font-medium transition-all shadow-soft active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Minha Sacola</span>
+                        <span id="header-cart-badge" class="bg-white text-graphite text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Busca e Filtros de Categoria -->
+            <div class="flex flex-col md:flex-row md:items-center gap-3 pt-1">
+                <!-- Campo de Busca -->
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-silver-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Buscar por nome, código (ex: SF-01) ou categoria..." 
+                        class="w-full pl-10 pr-9 py-2.5 bg-silver-50 border border-silver-200 rounded-xl text-sm text-silver-800 placeholder-silver-400 focus:outline-none focus:bg-white focus:border-graphite transition-all"
+                        oninput="handleSearch(this.value)"
+                    >
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-silver-400 hover:text-graphite p-1">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Abas de Categorias -->
+                <nav aria-label="Categorias de joias" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+                    <button onclick="setCategory('Todos')" data-cat="Todos" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-graphite text-white shadow-sm">
+                        Todos
+                    </button>
+                    <button onclick="setCategory('Anéis')" data-cat="Anéis" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-silver-100 text-silver-600 hover:bg-silver-200/70">
+                        Anéis
+                    </button>
+                    <button onclick="setCategory('Colares')" data-cat="Colares" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-silver-100 text-silver-600 hover:bg-silver-200/70">
+                        Colares
+                    </button>
+                    <button onclick="setCategory('Brincos')" data-cat="Brincos" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-silver-100 text-silver-600 hover:bg-silver-200/70">
+                        Brincos
+                    </button>
+                    <button onclick="setCategory('Pulseiras')" data-cat="Pulseiras" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-silver-100 text-silver-600 hover:bg-silver-200/70">
+                        Pulseiras
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Informativo Sutil -->
+    <div class="bg-silver-100/80 border-b border-silver-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-center gap-2 text-xs text-silver-600 text-center">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-graphite shrink-0"></i>
+            <span>Escolha suas peças favoritas, monte sua sacola e envie a lista completa diretamente para o nosso WhatsApp.</span>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal: Vitrine de Joias -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Contador de peças exibidas -->
+        <div class="flex items-center justify-between mb-5">
+            <h2 id="catalog-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-graphite">
+                Coleção Completa
+            </h2>
+            <span id="items-count" class="text-xs sm:text-sm text-silver-500 font-medium">
+                10 peças disponíveis
+            </span>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
+            <!-- Os cards serão renderizados via JavaScript -->
+        </div>
+
+        <!-- Estado Vazio (Caso a busca não encontre nada) -->
+        <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-16 px-4 bg-white rounded-2xl border border-silver-200/70 shadow-soft">
+            <div class="w-14 h-14 rounded-full bg-silver-100 flex items-center justify-center text-silver-400 mb-3">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-graphite">Nenhuma joia encontrada</h3>
+            <p class="text-sm text-silver-500 max-w-md mt-1 mb-5">
+                Não encontramos peças com os termos pesquisados. Tente limpar os filtros para ver todo o catálogo.
+            </p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-graphite text-white text-sm font-medium rounded-xl hover:bg-silver-800 transition-colors">
+                Ver todas as joias
+            </button>
+        </div>
+    </main>
+
+    <!-- Rodapé Elegante com Configuração Discreta -->
+    <footer class="bg-white border-t border-silver-200/80 mt-12 pb-24 sm:pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <div>
+                    <p class="font-serif text-xl font-semibold tracking-wider text-graphite">SF PRATAS</p>
+                    <p class="text-xs text-silver-500 mt-1">Prata 925 legítima &bull; Envio rápido e atendimento personalizado via WhatsApp</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5">
+                    <span id="current-wa-display" class="text-xs text-silver-400 hidden md:inline"></span>
+                    <!-- Botão para abrir o Painel de Gerenciamento (Adicionar / Remover Produtos e WhatsApp) -->
+                    <button 
+                        onclick="openAdminModal()" 
+                        title="Adicionar ou remover produtos do catálogo"
+                        class="inline-flex items-center gap-1.5 text-xs font-medium text-graphite bg-silver-100 hover:bg-graphite hover:text-white px-3.5 py-2 rounded-xl border border-silver-200 transition-all shadow-2xs"
+                    >
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                        <span>Gerenciar Catálogo / Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante da Sacola (Canto Inferior Direito) -->
+    <button 
+        id="floating-cart-btn"
+        onclick="toggleCart(true)"
+        aria-label="Abrir sacola de pedidos"
+        class="fixed bottom-5 right-5 z-30 flex items-center gap-3 bg-graphite hover:bg-silver-800 text-white pl-4 pr-5 py-3.5 rounded-full shadow-float transition-all duration-300 transform hover:scale-105 active:scale-95 border border-white/15"
+    >
+        <div class="relative">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="float-badge" class="absolute -top-2 -right-2.5 bg-white text-graphite text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
+                0
+            </span>
+        </div>
+        <div class="flex flex-col items-start text-left leading-tight">
+            <span class="text-[10px] uppercase tracking-wider text-silver-300 font-medium">Minha Sacola</span>
+            <span id="float-total" class="text-sm font-semibold">R$ 0,00</span>
+        </div>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE VISUALIZAÇÃO RÁPIDA DO PRODUTO    -->
+    <!-- ========================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs transition-opacity" onclick="closeProductModal(event)">
+        <div class="bg-white w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl border border-silver-200 animate-fade-in" onclick="event.stopPropagation()">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Imagem do Produto -->
+                <div class="relative bg-silver-100 aspect-square md:aspect-auto md:h-full">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                    <span id="modal-category" class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-graphite text-xs font-medium px-3 py-1 rounded-full shadow-xs">
+                        Categoria
+                    </span>
+                    <button onclick="closeProductModal()" class="md:hidden absolute top-3 right-3 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-graphite shadow-sm">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Detalhes da Joia -->
+                <div class="p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="inline-flex items-center gap-1 text-[11px] uppercase tracking-widest text-silver-500 font-semibold">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-graphite"></i>
+                                    Prata 925 Legítima
+                                </span>
+                                <span id="modal-code" class="text-[11px] font-mono bg-silver-100 text-silver-600 px-2 py-0.5 rounded-md">
+                                    SF-00
+                                </span>
+                            </div>
+                            <button onclick="closeProductModal()" class="hidden md:flex w-8 h-8 rounded-full hover:bg-silver-100 items-center justify-center text-silver-500 hover:text-graphite transition-colors">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-graphite mt-2">
+                            Nome da Joia
+                        </h3>
+
+                        <div class="flex items-center gap-3 mt-2">
+                            <p id="modal-price" class="text-2xl font-bold text-graphite">
+                                R$ 0,00
+                            </p>
+                            <span id="modal-stock" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Em estoque
+                            </span>
+                        </div>
+
+                        <div class="h-[1px] bg-silver-200/80 my-4"></div>
+
+                        <p id="modal-desc" class="text-sm text-silver-600 leading-relaxed">
+                            Descrição detalhada da peça.
+                        </p>
+
+                        <!-- Selos de confiança -->
+                        <ul class="mt-4 space-y-2 text-xs text-silver-500 bg-silver-50 p-3.5 rounded-xl border border-silver-200/60">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-graphite shrink-0"></i>
+                                <span>Certificado de autenticidade Prata 925</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-graphite shrink-0"></i>
+                                <span>Hipoalergênico (livre de níquel)</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-graphite shrink-0"></i>
+                                <span>Acompanha saquinho de veludo SF PRATAS</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-2">
+                        <button id="modal-add-btn" class="w-full py-3.5 px-5 bg-graphite hover:bg-silver-800 text-white font-medium text-sm rounded-xl flex items-center justify-center gap-2 transition-all shadow-soft active:scale-98">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Adicionar à Sacola</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- GAVETA LATERAL (DRAWER) DA SACOLA / CARRINHO -->
+    <!-- ========================================== -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity" onclick="toggleCart(false)">
+        <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out" onclick="event.stopPropagation()">
+            
+            <!-- Topo da Sacola -->
+            <div class="px-5 py-4 border-b border-silver-200 flex items-center justify-between bg-silver-50/70">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-graphite text-white flex items-center justify-center">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif text-xl font-semibold text-graphite leading-none">Sua Sacola</h2>
+                        <p class="text-xs text-silver-500 mt-1">Revise suas peças antes de enviar</p>
+                    </div>
+                </div>
+                <button onclick="toggleCart(false)" class="p-2 rounded-full text-silver-500 hover:text-graphite hover:bg-silver-200/60 transition-colors" aria-label="Fechar sacola">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Itens Selecionados (Área Rolável) -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Preenchido dinamicamente via JS -->
+            </div>
+
+            <!-- Rodapé da Sacola: Dados do Cliente e Envio WhatsApp -->
+            <div id="cart-footer" class="border-t border-silver-200 bg-silver-50/90 p-5 space-y-3.5">
+                <!-- Campos Opcionais do Cliente -->
+                <div class="space-y-2.5">
+                    <div>
+                        <label for="customer-name" class="block text-xs font-medium text-silver-600 mb-1">Seu Nome (opcional)</label>
+                        <input 
+                            type="text" 
+                            id="customer-name" 
+                            placeholder="Ex: Maria Clara"
+                            class="w-full px-3.5 py-2 bg-white border border-silver-200 rounded-xl text-sm text-silver-800 placeholder-silver-400 focus:outline-none focus:border-graphite"
+                        >
+                    </div>
+                    <div>
+                        <label for="customer-notes" class="block text-xs font-medium text-silver-600 mb-1">Pagamento, Entrega ou Observações (opcional)</label>
+                        <input 
+                            type="text" 
+                            id="customer-notes" 
+                            placeholder="Ex: Pix, entrega no centro, aro do anel 16..."
+                            class="w-full px-3.5 py-2 bg-white border border-silver-200 rounded-xl text-sm text-silver-800 placeholder-silver-400 focus:outline-none focus:border-graphite"
+                        >
+                    </div>
+                </div>
+
+                <!-- Resumo de Valores -->
+                <div class="pt-2 border-t border-silver-200/80 flex items-center justify-between">
+                    <span class="text-sm text-silver-600 font-medium">Total Estimado:</span>
+                    <span id="cart-drawer-total" class="text-xl font-bold text-graphite">R$ 0,00</span>
+                </div>
+
+                <!-- Botão Principal WhatsApp -->
+                <button 
+                    onclick="sendWhatsAppOrder()" 
+                    class="w-full py-3.5 px-5 bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-98"
+                >
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 24l5.158-1.353A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-2.094 0-4.041-.662-5.643-1.787l-3.099.813.828-3.021A9.776 9.776 0 012.182 12c0-5.414 4.404-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.414-4.404 9.818-9.818 9.818z"/>
+                    </svg>
+                    <span>Enviar Lista Completa pelo WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL PAINEL ADMIN: ADICIONAR E REMOVER    -->
+    <!-- ========================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs" onclick="closeAdminModal(event)">
+        <div class="bg-white w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl border border-silver-200 flex flex-col overflow-hidden animate-fade-in" onclick="event.stopPropagation()">
+            
+            <!-- Cabeçalho do Painel Admin -->
+            <div class="px-5 py-4 border-b border-silver-200 bg-silver-50 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-graphite text-white flex items-center justify-center">
+                        <i data-lucide="gem" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-graphite leading-none">Gerenciar Catálogo SF PRATAS</h3>
+                        <p class="text-xs text-silver-500 mt-1">Adicione novas joias, remova peças esgotadas ou configure seu WhatsApp</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-full text-silver-400 hover:text-graphite hover:bg-silver-200/60 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Abas Internas do Painel -->
+            <div class="px-5 pt-3 border-b border-silver-200 bg-white flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                <button onclick="switchAdminTab('add')" id="tab-btn-add" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-graphite text-graphite flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Adicionar Produto</span>
+                </button>
+                <button onclick="switchAdminTab('list')" id="tab-btn-list" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-silver-500 hover:text-graphite flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="list" class="w-4 h-4"></i>
+                    <span>Produtos Cadastrados (<span id="admin-count-badge">0</span>)</span>
+                </button>
+                <button onclick="switchAdminTab('config')" id="tab-btn-config" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-silver-500 hover:text-graphite flex items-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span>WhatsApp & Backup</span>
+                </button>
+            </div>
+
+            <!-- Conteúdo Rolável das Abas -->
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6">
+                
+                <!-- ABA 1: ADICIONAR NOVO PRODUTO -->
+                <form id="add-product-form" onsubmit="handleAddProduct(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                        <!-- Coluna Esquerda: Campos de Texto -->
+                        <div class="md:col-span-7 space-y-3.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-2">
+                                    <label for="new-prod-name" class="block text-xs font-semibold text-graphite mb-1">Nome da Joia *</label>
+                                    <input type="text" id="new-prod-name" required placeholder="Ex: Anel Solitário Cravejado" class="w-full px-3.5 py-2.5 bg-silver-50 border border-silver-200 rounded-xl text-sm text-graphite focus:outline-none focus:bg-white focus:border-graphite">
+                                </div>
+                                <div>
+                                    <label for="new-prod-code" class="block text-xs font-semibold text-graphite mb-1">Código (opcional)</label>
+                                    <input type="text" id="new-prod-code" placeholder="Ex: SF-11" class="w-full px-3.5 py-2.5 bg-silver-50 border border-silver-200 rounded-xl text-sm text-graphite focus:outline-none focus:bg-white focus:border-graphite">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label for="new-prod-category" class="block text-xs font-semibold text-graphite mb-1">Categoria *</label>
+                                    <select id="new-prod-category" required class="w-full px-3.5 py-2.5 bg-silver-50 border border-silver-200 rounded-xl text-sm text-graphite focus:outline-none focus:bg-white focus:border-graphite">
+                                        <option value="Anéis">Anéis</option>
+                                        <option value="Colares">Colares</option>
+                                        <option value="Brincos">Brincos</option>
+                                        <option value="Pulseiras">Pulseiras</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="new-prod-price" class="block text-xs font-semibold text-graphite mb-1">Preço (R$) *</label>
+                                    <input type="number" id="new-prod-price" step="0.01" min="0.01" required placeholder="Ex: 129.90" class="w-full px-3.5 py-2.5 bg-silver-50 border border-silver-200 rounded-xl text-sm text-graphite focus:outline-none focus:bg-white focus:border-graphite">
+                                </div>
+                                <div>
+                                    <label for="new-prod-stock" class="block text-xs font-semibold text-graphite mb-1">Qtd. em Estoque *</label>
+                                    <input type="number" id="new-prod-stock" step="1" min="0" value="1" required placeholder="Ex: 5" class="w-full px-3.5 py-2.5 bg-silver-50 border border-silver-200 rounded-xl text-sm text-graphite focus:outline-none focus:bg-white focus:border-graphite">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="new-prod-desc" class="block text-xs font-semibold text-graphite mb-1">Descrição / Especificações *</label>
+                                <textarea id="new-prod-desc" rows="3" required placeholder="Ex: Prata 925 legítima com banho polido, zircônia cristal e garantia vitalícia." class="w-full px-3.5 py-2.5 bg-silver-50 border border-silver-200 rounded-xl text-sm text-graphite focus:outline-none focus:bg-white focus:border-graphite"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: Foto do Produto (Upload ou URL) -->
+                        <div class="md:col-span-5 flex flex-col justify-between bg-silver-50 p-4 rounded-2xl border border-silver-200/80 space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-graphite mb-1.5">Foto da Joia *</label>
+                                
+                                <!-- Pré-visualização da Imagem -->
+                                <div class="relative aspect-square max-h-44 w-full mx-auto bg-white rounded-xl border border-dashed border-silver-300 overflow-hidden flex items-center justify-center mb-3">
+                                    <img id="new-prod-preview" src="" alt="Prévia" class="hidden w-full h-full object-cover">
+                                    <div id="new-prod-placeholder" class="text-center p-4 text-silver-400">
+                                        <i data-lucide="image-plus" class="w-8 h-8 mx-auto mb-1 opacity-70"></i>
+                                        <span class="text-[11px] block">Pré-visualização da foto</span>
+                                    </div>
+                                </div>
+
+                                <!-- Botão Upload Arquivo -->
+                                <label class="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-3.5 py-2 bg-white hover:bg-silver-100 text-graphite border border-silver-200 rounded-xl text-xs font-semibold transition-colors shadow-2xs">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Escolher Foto do Celular / PC</span>
+                                    <input type="file" id="new-prod-file" accept="image/*" class="hidden" onchange="handleImageFileUpload(event)">
+                                </label>
+
+                                <div class="relative flex py-2 items-center">
+                                    <div class="grow border-t border-silver-200"></div>
+                                    <span class="shrink mx-2 text-[10px] uppercase tracking-wider text-silver-400">ou cole o link</span>
+                                    <div class="grow border-t border-silver-200"></div>
+                                </div>
+
+                                <input type="url" id="new-prod-url" placeholder="https://exemplo.com/foto.jpg" oninput="handleImageUrlInput(this.value)" class="w-full px-3 py-2 bg-white border border-silver-200 rounded-xl text-xs text-graphite focus:outline-none focus:border-graphite">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-silver-200 flex items-center justify-end gap-3">
+                        <button type="button" onclick="resetAddForm()" class="px-4 py-2.5 text-xs font-medium text-silver-600 hover:bg-silver-100 rounded-xl transition-colors">
+                            Limpar Campos
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 bg-graphite hover:bg-silver-800 text-white text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-soft flex items-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Salvar no Catálogo</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- ABA 2: LISTA DE PRODUTOS CADASTRADOS (REMOVER) -->
+                <div id="admin-tab-list" class="hidden space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-silver-50 p-3.5 rounded-xl border border-silver-200/80">
+                        <p class="text-xs text-silver-600">
+                            Gerencie as peças visíveis para seus clientes. Ao remover uma joia, ela sai imediatamente da vitrine.
+                        </p>
+                        <button onclick="restoreDefaultProducts()" class="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-graphite hover:underline">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Restaurar Catálogo Inicial</span>
+                        </button>
+                    </div>
+
+                    <div id="admin-products-list" class="divide-y divide-silver-200 border border-silver-200 rounded-2xl overflow-hidden bg-white">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
+
+                <!-- ABA 3: WHATSAPP & BACKUP DOS DADOS -->
+                <div id="admin-tab-config" class="hidden space-y-6">
+                    <!-- Configuração do WhatsApp -->
+                    <div class="bg-silver-50 p-4 sm:p-5 rounded-2xl border border-silver-200/80 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-graphite"></i>
+                            <h4 class="font-serif text-lg font-semibold text-graphite">Número de WhatsApp da SF PRATAS</h4>
+                        </div>
+                        <p class="text-xs text-silver-500">
+                            Digite o número completo com código do país (55) + DDD + número, apenas dígitos.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input 
+                                type="tel" 
+                                id="wa-number-input" 
+                                placeholder="Ex: 5599984832651"
+                                class="flex-1 px-4 py-2.5 bg-white border border-silver-200 rounded-xl text-sm text-graphite focus:outline-none focus:border-graphite"
+                            >
+                            <button onclick="saveWhatsAppNumber()" class="px-5 py-2.5 bg-graphite hover:bg-silver-800 text-white text-xs font-semibold rounded-xl transition-colors">
+                                Salvar WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Backup Exportar / Importar JSON -->
+                    <div class="bg-silver-50 p-4 sm:p-5 rounded-2xl border border-silver-200/80 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="database" class="w-4 h-4 text-graphite"></i>
+                            <h4 class="font-serif text-lg font-semibold text-graphite">Backup e Transferência de Produtos</h4>
+                        </div>
+                        <p class="text-xs text-silver-500 leading-relaxed">
+                            Os produtos cadastrados ficam salvos neste navegador. Se quiser transferir seu catálogo para outro celular ou computador, exporte o arquivo de backup e importe no outro aparelho.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button onclick="exportCatalogBackup()" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-silver-100 text-graphite border border-silver-200 rounded-xl text-xs font-semibold transition-colors shadow-2xs">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Exportar Dados (Backup JSON)</span>
+                            </button>
+
+                            <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-silver-100 text-graphite border border-silver-200 rounded-xl text-xs font-semibold transition-colors shadow-2xs">
+                                <i data-lucide="upload" class="w-4 h-4"></i>
+                                <span>Importar Dados (JSON)</span>
+                                <input type="file" accept=".json,application/json" class="hidden" onchange="importCatalogBackup(event)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação Personalizado (Substitui confirm/alert nativos) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-silver-200 animate-fade-in">
+            <h4 id="confirm-title" class="font-serif text-xl font-semibold text-graphite">Confirmar ação</h4>
+            <p id="confirm-message" class="text-xs sm:text-sm text-silver-600 mt-2 leading-relaxed">Tem certeza?</p>
+            <div class="flex items-center justify-end gap-2.5 mt-5">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 text-xs font-medium text-silver-600 hover:bg-silver-100 rounded-xl">
+                    Cancelar
+                </button>
+                <button id="confirm-ok-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Completo da Aplicação -->
+    <script>
+        // ==========================================
+        // 1. CATÁLOGO INICIAL DE DEMONSTRAÇÃO (PRATA 925)
+        // ==========================================
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 9,
+                code: "SF-09",
+                name: "Colar de Prata 925 Elo Grumet",
+                category: "Colares",
+                price: 100.00,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Corrente em Prata 925 legítima com elos grumet polidos de alto brilho.",
+                fullDesc: "Corrente clássica em Prata 925 legítima modelo elo grumet, com acabamento espelhado de alto brilho e excelente caimento. Ideal para usar sozinha ou em composições.",
+                image: "data:image/jpeg;base64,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"
+            },
+            {
+                id: 1,
+                code: "SF-01",
+                name: "Anel Solitário Zircônia Cristal",
+                category: "Anéis",
+                price: 119.90,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Aro fino polido com cravação clássica de zircônia central.",
+                fullDesc: "Um clássico atemporal da joalheria em Prata 925 legítima. Possui aro delicado com acabamento espelhado e pedra de zircônia cristal de alto brilho com lapidação diamante. Perfeito para usar sozinho ou em composições.",
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                code: "SF-02",
+                name: "Colar Veneziana Ponto de Luz",
+                category: "Colares",
+                price: 139.90,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Corrente veneziana 45cm com pingente gota cristal.",
+                fullDesc: "Elegância minimalista para o dia a dia. Corrente malha veneziana de 45cm em Prata 925 acompanhada de pingente ponto de luz em formato de gota. Leve, versátil e cheio de luminosidade.",
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                code: "SF-03",
+                name: "Brinco Argola Cravejada Slim",
+                category: "Brincos",
+                price: 98.00,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Argolinha click articulada com microzircônias.",
+                fullDesc: "Praticidade e sofisticação em uma única peça. Argola de fecho click super seguro em Prata 925, cravejada frontalmente com microzircônias brancas que iluminam o rosto.",
+                image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                code: "SF-04",
+                name: "Pulseira Elo Português Coração",
+                category: "Pulseiras",
+                price: 159.00,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Elos delicados de 19cm com berloque coração liso.",
+                fullDesc: "Confeccionada em Prata 925 com elos portugueses de brilho intenso e pingente de coração polido. Possui fecho boia resistente e caimento impecável no pulso.",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                code: "SF-05",
+                name: "Anel Aparador Meia Aliança",
+                category: "Anéis",
+                price: 109.90,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Fileira contínua de zircônias brilhantes em prata polida.",
+                fullDesc: "Ideal para acompanhar alianças ou anéis solitários, mas também deslumbrante usado individualmente. Cravação delicada que garante conforto total nos dedos.",
+                image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                code: "SF-06",
+                name: "Colar Choker Fita Laminada",
+                category: "Colares",
+                price: 189.00,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Malha laminada maleável com efeito espelhado líquido.",
+                fullDesc: "Tendência absoluta na alta joalheria. Essa choker laminada em Prata 925 reflete a luz de forma contínua, criando um efeito sofisticado no colo. Possui extensor para ajuste perfeito.",
+                image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 7,
+                code: "SF-07",
+                name: "Brinco Gota Orgânica Polida",
+                category: "Brincos",
+                price: 115.00,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Design contemporâneo leve com acabamento alto brilho.",
+                fullDesc: "Inspirado nas formas fluidas da natureza, o Brinco Gota Orgânica combina presença visual com extrema leveza na orelha. Feito 100% em Prata 925.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 8,
+                code: "SF-08",
+                name: "Pulseira Riviera Zircônias",
+                category: "Pulseiras",
+                price: 229.00,
+                stock: 5,
+                material: "Prata 925",
+                shortDesc: "Clássica pulseira toda cravejada com fecho gaveta.",
+                fullDesc: "A joia perfeita para ocasiões especiais ou para elevar produções básicas. Cravejada pedra por pedra em estrutura articulada de Prata 925 com fecho trava dupla.",
+                image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        // ==========================================
+        // 2. ESTADO DA APLICAÇÃO E PERSISTÊNCIA
+        // ==========================================
+        function loadInitialProducts() {
+            try {
+                const saved = localStorage.getItem('sf_pratas_products');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('Erro ao ler produtos salvos:', e);
+            }
+            return [...DEFAULT_PRODUCTS];
+        }
+
+        let state = {
+            products: loadInitialProducts(),
+            selectedCategory: 'Todos',
+            searchQuery: '',
+            cart: [], // Array de { product, quantity }
+            whatsappNumber: localStorage.getItem('sf_pratas_wa') || '5599984832651',
+            uploadedImageBase64: ''
+        };
+
+        // Recupera sacola salva anteriormente no navegador do cliente
+        try {
+            const savedCart = localStorage.getItem('sf_pratas_cart');
+            if (savedCart) {
+                const parsedCart = JSON.parse(savedCart);
+                // Filtra apenas itens que ainda existem no catálogo
+                state.cart = parsedCart.filter(item =>
+                    state.products.some(p => p.id === item.product.id)
+                );
+            }
+        } catch (e) {
+            console.warn('Não foi possível restaurar a sacola salva:', e);
+        }
+
+        function saveProductsToStorage() {
+            try {
+                localStorage.setItem('sf_pratas_products', JSON.stringify(state.products));
+            } catch (e) {
+                showToast('Aviso: limite de armazenamento local atingido. Use fotos menores ou links.');
+            }
+        }
+
+        // ==========================================
+        // 3. UTILITÁRIOS (Formatação Moeda, Storage, Toast)
+        // ==========================================
+        function formatCurrency(value) {
+            return Number(value || 0).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem('sf_pratas_cart', JSON.stringify(state.cart));
+            } catch (e) {
+                console.warn('Erro ao salvar sacola:', e);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-graphite text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 animate-fade-in border border-white/10';
+            toast.innerHTML = `
+                <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2400);
+        }
+
+        // Fallback SVG elegante caso alguma imagem externa falhe
+        function getFallbackImageSVG(title) {
+            const encoded = encodeURIComponent(title);
+            return `https://placehold.co/600x600/F1F3F6/2C3E50?text=SF+PRATAS%0A${encoded}`;
+        }
+
+        // ==========================================
+        // 4. RENDERIZAÇÃO DA VITRINE E FILTROS
+        // ==========================================
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('items-count');
+            const headingLabel = document.getElementById('catalog-heading');
+
+            // Filtra por categoria e busca (nome, código ou descrição)
+            const filtered = state.products.filter(item => {
+                const matchCat = state.selectedCategory === 'Todos' || item.category === state.selectedCategory;
+                const query = state.searchQuery.trim().toLowerCase();
+                const matchSearch = !query || 
+                    item.name.toLowerCase().includes(query) || 
+                    (item.code && item.code.toLowerCase().includes(query)) ||
+                    item.shortDesc.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            // Atualiza título e contador
+            headingLabel.textContent = state.selectedCategory === 'Todos' ? 'Coleção Completa' : state.selectedCategory;
+            countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'peça disponível' : 'peças disponíveis'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            grid.innerHTML = filtered.map(product => {
+                const stock = typeof product.stock === 'number' ? product.stock : 5;
+                const isOutOfStock = stock <= 0;
+                const inCart = state.cart.find(c => c.product.id === product.id);
+                const qtyBadge = inCart ? `<span class="ml-1 bg-white/20 px-1.5 py-0.5 rounded-md text-[11px]">${inCart.quantity}</span>` : '';
+                const codeBadge = product.code ? `<span class="text-[10px] font-mono text-silver-400">${product.code}</span>` : '';
+                const stockBadge = isOutOfStock
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-md border border-red-200/70">Esgotado</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] font-medium ${stock <= 2 ? 'text-amber-700 bg-amber-50 border-amber-200/70' : 'text-emerald-700 bg-emerald-50 border-emerald-200/70'} px-2 py-0.5 rounded-md border">${stock} ${stock === 1 ? 'disponível' : 'disponíveis'}</span>`;
+
+                return `
+                    <article class="group bg-white rounded-2xl border border-silver-200/80 overflow-hidden shadow-soft hover:shadow-card transition-all duration-300 flex flex-col justify-between animate-fade-in">
+                        <div>
+                            <!-- Área da Imagem (Clicável para Visualização Rápida) -->
+                            <div onclick="openProductModal(${product.id})" class="relative aspect-square bg-silver-100 overflow-hidden cursor-pointer">
+                                <img 
+                                    src="${product.image}" 
+                                    alt="${product.name}"
+                                    loading="lazy"
+                                    onerror="this.onerror=null; this.src='${getFallbackImageSVG(product.name)}';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <!-- Selo Prata 925 -->
+                                <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-xs text-graphite text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-2xs tracking-wide">
+                                    ${product.material || 'Prata 925'}
+                                </span>
+                                <!-- Ícone discreto de lupa no hover -->
+                                <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 text-graphite flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+
+                            <!-- Informações da Joia -->
+                            <div class="p-3.5 sm:p-4 pb-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] text-silver-400 font-medium uppercase tracking-wider">
+                                        ${product.category}
+                                    </span>
+                                    ${codeBadge}
+                                </div>
+                                <h3 onclick="openProductModal(${product.id})" class="font-serif text-lg sm:text-xl font-semibold text-graphite leading-snug mt-0.5 cursor-pointer hover:text-silver-600 transition-colors line-clamp-2">
+                                    ${product.name}
+                                </h3>
+                                <p class="text-xs text-silver-500 mt-1 line-clamp-2 leading-relaxed">
+                                    ${product.shortDesc}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Preço, Estoque e Botão Adicionar -->
+                        <div class="p-3.5 sm:p-4 pt-2 flex flex-col gap-2.5">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <div class="text-base sm:text-lg font-bold text-graphite">
+                                    ${formatCurrency(product.price)}
+                                </div>
+                                ${stockBadge}
+                            </div>
+                            ${isOutOfStock ? `
+                            <button 
+                                disabled
+                                class="w-full py-2.5 px-3 bg-silver-100 text-silver-400 font-medium text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 border border-silver-200/80 cursor-not-allowed"
+                            >
+                                <span>Indisponível no momento</span>
+                            </button>
+                            ` : `
+                            <button 
+                                onclick="addToCart(${product.id})" 
+                                class="w-full py-2.5 px-3 bg-silver-100 hover:bg-graphite text-graphite hover:text-white font-medium text-xs sm:text-sm rounded-xl transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95 border border-silver-200/80 hover:border-graphite"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Adicionar à sacola</span>
+                                ${qtyBadge}
+                            </button>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function setCategory(category) {
+            state.selectedCategory = category;
+
+            // Atualiza visual dos botões de filtro
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-graphite text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-silver-100 text-silver-600 hover:bg-silver-200/70';
+                }
+            });
+
+            renderProducts();
+        }
+
+        function handleSearch(value) {
+            state.searchQuery = value;
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderProducts();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        function resetFilters() {
+            clearSearch();
+            setCategory('Todos');
+        }
+
+        // ==========================================
+        // 5. MODAL DE VISUALIZAÇÃO RÁPIDA
+        // ==========================================
+        function openProductModal(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-img').onerror = function() {
+                this.onerror = null;
+                this.src = getFallbackImageSVG(product.name);
+            };
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-code').textContent = product.code || `ID-${product.id}`;
+            document.getElementById('modal-title').textContent = product.name;
+            const stock = typeof product.stock === 'number' ? product.stock : 5;
+            document.getElementById('modal-price').textContent = formatCurrency(product.price);
+            const modalStock = document.getElementById('modal-stock');
+            if (stock <= 0) {
+                modalStock.textContent = 'Esgotado';
+                modalStock.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-600 border border-red-200';
+            } else {
+                modalStock.textContent = `${stock} ${stock === 1 ? 'unidade em estoque' : 'unidades em estoque'}`;
+                modalStock.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+            }
+            document.getElementById('modal-desc').textContent = product.fullDesc || product.shortDesc;
+
+            const addBtn = document.getElementById('modal-add-btn');
+            if (stock <= 0) {
+                addBtn.disabled = true;
+                addBtn.className = 'w-full py-3.5 px-5 bg-silver-200 text-silver-500 font-medium text-sm rounded-xl flex items-center justify-center gap-2 cursor-not-allowed';
+                addBtn.innerHTML = '<span>Peça Esgotada</span>';
+                addBtn.onclick = null;
+            } else {
+                addBtn.disabled = false;
+                addBtn.className = 'w-full py-3.5 px-5 bg-graphite hover:bg-silver-800 text-white font-medium text-sm rounded-xl flex items-center justify-center gap-2 transition-all shadow-soft active:scale-98';
+                addBtn.innerHTML = '<i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Adicionar à Sacola</span>';
+                addBtn.onclick = () => {
+                    addToCart(product.id);
+                    closeProductModal();
+                };
+            }
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // ==========================================
+        // 6. GERENCIAMENTO DA SACOLA (CARRINHO)
+        // ==========================================
+        function addToCart(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+            const maxStock = typeof product.stock === 'number' ? product.stock : 5;
+            if (maxStock <= 0) {
+                showToast(`"${product.name}" está esgotada no momento.`);
+                return;
+            }
+
+            const existing = state.cart.find(item => item.product.id === productId);
+            if (existing) {
+                if (existing.quantity >= maxStock) {
+                    showToast(`Limite de estoque atingido (${maxStock} ${maxStock === 1 ? 'unidade' : 'unidades'}).`);
+                    return;
+                }
+                existing.quantity += 1;
+            } else {
+                state.cart.push({ product, quantity: 1 });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            renderProducts();
+            showToast(`"${product.name}" adicionada à sacola!`);
+        }
+
+        function updateItemQuantity(productId, delta) {
+            const index = state.cart.findIndex(item => item.product.id === productId);
+            if (index === -1) return;
+
+            const currentProduct = state.products.find(p => p.id === productId) || state.cart[index].product;
+            const maxStock = typeof currentProduct.stock === 'number' ? currentProduct.stock : 5;
+
+            if (delta > 0 && state.cart[index].quantity + delta > maxStock) {
+                showToast(`Temos apenas ${maxStock} ${maxStock === 1 ? 'unidade' : 'unidades'} em estoque.`);
+                return;
+            }
+
+            state.cart[index].quantity += delta;
+
+            if (state.cart[index].quantity <= 0) {
+                state.cart.splice(index, 1);
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            renderProducts();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.product.id !== productId);
+            saveCartToStorage();
+            updateCartUI();
+            renderProducts();
+        }
+
+        function getCartTotals() {
+            return state.cart.reduce(
+                (acc, item) => {
+                    acc.count += item.quantity;
+                    acc.total += item.product.price * item.quantity;
+                    return acc;
+                },
+                { count: 0, total: 0 }
+            );
+        }
+
+        function updateCartUI() {
+            const { count, total } = getCartTotals();
+
+            // Atualiza badges e total flutuante
+            document.getElementById('float-badge').textContent = count;
+            document.getElementById('header-cart-badge').textContent = count;
+            document.getElementById('float-total').textContent = formatCurrency(total);
+            document.getElementById('cart-drawer-total').textContent = formatCurrency(total);
+
+            // Renderiza lista dentro da gaveta
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-full bg-silver-100 flex items-center justify-center text-silver-400 mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-graphite">Sua sacola está vazia</h3>
+                        <p class="text-sm text-silver-500 mt-1.5 max-w-xs">
+                            Explore nossa vitrine de joias em Prata 925 e adicione suas peças favoritas para montar seu pedido.
+                        </p>
+                        <button onclick="toggleCart(false)" class="mt-6 px-5 py-2.5 bg-graphite text-white text-sm font-medium rounded-xl hover:bg-silver-800 transition-colors">
+                            Explorar Catálogo
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            container.innerHTML = state.cart.map(({ product, quantity }) => `
+                <div class="flex gap-3.5 bg-white p-3 rounded-2xl border border-silver-200/80 shadow-2xs">
+                    <img 
+                        src="${product.image}" 
+                        alt="${product.name}"
+                        onerror="this.onerror=null; this.src='${getFallbackImageSVG(product.name)}';"
+                        class="w-20 h-20 rounded-xl object-cover bg-silver-100 shrink-0"
+                    >
+                    <div class="flex-1 flex flex-col justify-between min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-serif text-base font-semibold text-graphite leading-tight truncate">
+                                ${product.name}
+                            </h4>
+                            <button 
+                                onclick="removeFromCart(${product.id})" 
+                                title="Remover peça"
+                                class="text-silver-400 hover:text-red-500 p-1 transition-colors shrink-0"
+                            >
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <span class="text-xs text-silver-500">
+                            ${formatCurrency(product.price)} cada
+                        </span>
+
+                        <div class="flex items-center justify-between mt-2">
+                            <!-- Controle de Quantidade -->
+                            <div class="inline-flex items-center bg-silver-100 rounded-lg p-0.5 border border-silver-200/70">
+                                <button 
+                                    onclick="updateItemQuantity(${product.id}, -1)" 
+                                    class="w-7 h-7 flex items-center justify-center text-graphite hover:bg-white rounded-md transition-colors"
+                                    aria-label="Diminuir quantidade"
+                                >
+                                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <span class="w-8 text-center text-xs font-bold text-graphite">${quantity}</span>
+                                <button 
+                                    onclick="updateItemQuantity(${product.id}, 1)" 
+                                    class="w-7 h-7 flex items-center justify-center text-graphite hover:bg-white rounded-md transition-colors"
+                                    aria-label="Aumentar quantidade"
+                                >
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+
+                            <!-- Subtotal do item -->
+                            <span class="text-sm font-bold text-graphite">
+                                ${formatCurrency(product.price * quantity)}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                // Pequeno delay para ativar a transição CSS
+                requestAnimationFrame(() => {
+                    drawer.classList.remove('translate-x-full');
+                });
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // ==========================================
+        // 7. ENVIO DA LISTA COMPLETA PARA O WHATSAPP
+        // ==========================================
+        function sendWhatsAppOrder() {
+            if (state.cart.length === 0) {
+                showToast('Adicione pelo menos uma joia à sacola.');
+                return;
+            }
+
+            const customerName = document.getElementById('customer-name').value.trim();
+            const customerNotes = document.getElementById('customer-notes').value.trim();
+            const { total } = getCartTotals();
+
+            // Monta mensagem formatada com elegância
+            let lines = [];
+            lines.push(`Olá, *SF PRATAS*! ✨`);
+            lines.push(`Gostaria de fazer o pedido das seguintes joias do catálogo:`);
+            lines.push(``);
+
+            state.cart.forEach((item, idx) => {
+                const subtotal = formatCurrency(item.product.price * item.quantity);
+                const codeStr = item.product.code ? ` [${item.product.code}]` : '';
+                lines.push(`*${idx + 1}. ${item.product.name}${codeStr}*`);
+                lines.push(`   • Qtd: ${item.quantity}x (${formatCurrency(item.product.price)} cada)`);
+                lines.push(`   • Subtotal: ${subtotal}`);
+            });
+
+            lines.push(``);
+            lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+            lines.push(`*TOTAL DO PEDIDO: ${formatCurrency(total)}*`);
+            lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+
+            if (customerName) {
+                lines.push(`*Cliente:* ${customerName}`);
+            }
+            if (customerNotes) {
+                lines.push(`*Observações:* ${customerNotes}`);
+            }
+
+            lines.push(``);
+            lines.push(`Aguardo a confirmação de disponibilidade e formas de pagamento/entrega!`);
+
+            const fullMessage = lines.join('\n');
+            const encodedMessage = encodeURIComponent(fullMessage);
+            const cleanPhone = state.whatsappNumber.replace(/\D/g, '') || '5599984832651';
+
+            const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==========================================
+        // 8. CONFIGURAÇÃO DO NÚMERO DE WHATSAPP
+        // ==========================================
+        function openSettingsModal() {
+            document.getElementById('wa-number-input').value = state.whatsappNumber;
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveWhatsAppNumber() {
+            const rawInput = document.getElementById('wa-number-input').value;
+            const cleaned = rawInput.replace(/\D/g, '');
+
+            if (cleaned.length < 10) {
+                showToast('Digite um número válido com DDD (ex: 5599984832651).');
+                return;
+            }
+
+            state.whatsappNumber = cleaned;
+            localStorage.setItem('sf_pratas_wa', cleaned);
+            updateWhatsAppDisplay();
+            closeSettingsModal();
+            showToast('Número de WhatsApp atualizado com sucesso!');
+        }
+
+        function updateWhatsAppDisplay() {
+            const display = document.getElementById('current-wa-display');
+            if (display) {
+                display.textContent = `WhatsApp ativo: +${state.whatsappNumber}`;
+            }
+        }
+
+        // ==========================================
+        // 9. INICIALIZAÇÃO
+        // ==========================================
+        // 8. PAINEL ADMIN: ADICIONAR / REMOVER PRODUTOS & CONFIG
+        // ==========================================
+        function openAdminModal() {
+            document.getElementById('wa-number-input').value = state.whatsappNumber;
+            renderAdminProductList();
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = {
+                add: document.getElementById('add-product-form'),
+                list: document.getElementById('admin-tab-list'),
+                config: document.getElementById('admin-tab-config')
+            };
+
+            Object.keys(tabs).forEach(key => {
+                const btn = document.getElementById(`tab-btn-${key}`);
+                if (key === tabName) {
+                    tabs[key].classList.remove('hidden');
+                    btn.className = 'admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-graphite text-graphite flex items-center gap-1.5 whitespace-nowrap';
+                } else {
+                    tabs[key].classList.add('hidden');
+                    btn.className = 'admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-silver-500 hover:text-graphite flex items-center gap-1.5 whitespace-nowrap';
+                }
+            });
+
+            if (tabName === 'list') {
+                renderAdminProductList();
+            }
+            lucide.createIcons();
+        }
+
+        // Upload de imagem do celular/PC com compressão automática para caber com folga no localStorage
+        function handleImageFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 800;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    state.uploadedImageBase64 = compressedDataUrl;
+                    document.getElementById('new-prod-url').value = '';
+                    updateImagePreview(compressedDataUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageUrlInput(url) {
+            state.uploadedImageBase64 = '';
+            document.getElementById('new-prod-file').value = '';
+            updateImagePreview(url.trim());
+        }
+
+        function updateImagePreview(src) {
+            const preview = document.getElementById('new-prod-preview');
+            const placeholder = document.getElementById('new-prod-placeholder');
+
+            if (src) {
+                preview.src = src;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                preview.src = '';
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        function resetAddForm() {
+            document.getElementById('add-product-form').reset();
+            state.uploadedImageBase64 = '';
+            updateImagePreview('');
+        }
+
+        function handleAddProduct(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('new-prod-name').value.trim();
+            const rawCode = document.getElementById('new-prod-code').value.trim();
+            const category = document.getElementById('new-prod-category').value;
+            const price = parseFloat(document.getElementById('new-prod-price').value);
+            const stockVal = parseInt(document.getElementById('new-prod-stock').value, 10);
+            const stock = isNaN(stockVal) || stockVal < 0 ? 0 : stockVal;
+            const desc = document.getElementById('new-prod-desc').value.trim();
+            const urlInput = document.getElementById('new-prod-url').value.trim();
+
+            const finalImage = state.uploadedImageBase64 || urlInput || getFallbackImageSVG(name);
+
+            if (!name || isNaN(price) || price <= 0) {
+                showToast('Preencha o nome e um preço válido para a joia.');
+                return;
+            }
+
+            const nextNum = state.products.length + 1;
+            const generatedCode = rawCode || `SF-${String(nextNum).padStart(2, '0')}`;
+
+            const newProduct = {
+                id: Date.now(),
+                code: generatedCode,
+                name: name,
+                category: category,
+                price: price,
+                stock: stock,
+                material: "Prata 925",
+                shortDesc: desc.length > 75 ? desc.slice(0, 72) + '...' : desc,
+                fullDesc: desc,
+                image: finalImage
+            };
+
+            state.products.unshift(newProduct);
+            saveProductsToStorage();
+            renderProducts();
+            renderAdminProductList();
+            resetAddForm();
+            showToast(`"${name}" adicionada ao catálogo!`);
+        }
+
+        function renderAdminProductList() {
+            const container = document.getElementById('admin-products-list');
+            const badge = document.getElementById('admin-count-badge');
+            badge.textContent = state.products.length;
+
+            if (state.products.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 text-center text-sm text-silver-500">
+                        Nenhuma peça cadastrada no catálogo no momento.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.products.map(prod => `
+                <div class="flex items-center justify-between gap-3 p-3.5 hover:bg-silver-50/80 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img 
+                            src="${prod.image}" 
+                            alt="${prod.name}"
+                            onerror="this.onerror=null; this.src='${getFallbackImageSVG(prod.name)}';"
+                            class="w-12 h-12 rounded-xl object-cover bg-silver-100 shrink-0 border border-silver-200"
+                        >
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono bg-silver-100 text-silver-600 px-1.5 py-0.5 rounded">${prod.code || 'SF'}</span>
+                                <span class="text-[11px] text-silver-400">${prod.category}</span>
+                            </div>
+                            <h5 class="font-serif text-base font-semibold text-graphite truncate">${prod.name}</h5>
+                            <p class="text-xs font-bold text-silver-700">${formatCurrency(prod.price)}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="inline-flex items-center bg-silver-100 rounded-xl p-1 border border-silver-200" title="Ajustar quantidade em estoque">
+                            <button 
+                                onclick="adjustProductStock(${prod.id}, -1)" 
+                                class="w-7 h-7 flex items-center justify-center text-graphite hover:bg-white rounded-lg transition-colors"
+                                aria-label="Diminuir estoque"
+                            >
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span class="px-2 text-xs font-bold ${(typeof prod.stock === 'number' ? prod.stock : 5) <= 0 ? 'text-red-600' : 'text-graphite'}">
+                                Estoque: ${typeof prod.stock === 'number' ? prod.stock : 5}
+                            </span>
+                            <button 
+                                onclick="adjustProductStock(${prod.id}, 1)" 
+                                class="w-7 h-7 flex items-center justify-center text-graphite hover:bg-white rounded-lg transition-colors"
+                                aria-label="Aumentar estoque"
+                            >
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <button 
+                            onclick="confirmRemoveProduct(${prod.id})" 
+                            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-xl border border-red-200/70 transition-colors"
+                            title="Remover produto do catálogo"
+                        >
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Remover</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function adjustProductStock(productId, delta) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+            const currentStock = typeof product.stock === 'number' ? product.stock : 5;
+            product.stock = Math.max(0, currentStock + delta);
+
+            // Ajusta sacola se quantidade ultrapassar o novo estoque
+            const cartIdx = state.cart.findIndex(item => item.product.id === productId);
+            if (cartIdx !== -1) {
+                if (product.stock === 0) {
+                    state.cart.splice(cartIdx, 1);
+                } else if (state.cart[cartIdx].quantity > product.stock) {
+                    state.cart[cartIdx].quantity = product.stock;
+                }
+                saveCartToStorage();
+                updateCartUI();
+            }
+
+            saveProductsToStorage();
+            renderProducts();
+            renderAdminProductList();
+        }
+
+        function confirmRemoveProduct(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            openConfirmModal(
+                'Remover Joia do Catálogo',
+                `Deseja realmente remover "${product.name}" do catálogo da SF PRATAS?`,
+                () => {
+                    state.products = state.products.filter(p => p.id !== productId);
+                    // Remove também da sacola caso o cliente tivesse adicionado
+                    state.cart = state.cart.filter(item => item.product.id !== productId);
+                    saveProductsToStorage();
+                    saveCartToStorage();
+                    renderProducts();
+                    updateCartUI();
+                    renderAdminProductList();
+                    showToast(`"${product.name}" removida do catálogo.`);
+                }
+            );
+        }
+
+        function restoreDefaultProducts() {
+            openConfirmModal(
+                'Restaurar Produtos Iniciais',
+                'Isso irá restaurar as 8 joias iniciais de demonstração da SF PRATAS. Deseja continuar?',
+                () => {
+                    state.products = [...DEFAULT_PRODUCTS];
+                    saveProductsToStorage();
+                    renderProducts();
+                    renderAdminProductList();
+                    showToast('Catálogo inicial restaurado com sucesso!');
+                }
+            );
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const okBtn = document.getElementById('confirm-ok-btn');
+            okBtn.onclick = () => {
+                closeConfirmModal();
+                onConfirm();
+            };
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveWhatsAppNumber() {
+            const rawInput = document.getElementById('wa-number-input').value;
+            const cleaned = rawInput.replace(/\D/g, '');
+
+            if (cleaned.length < 10) {
+                showToast('Digite um número válido com DDD (ex: 5599984832651).');
+                return;
+            }
+
+            state.whatsappNumber = cleaned;
+            localStorage.setItem('sf_pratas_wa', cleaned);
+            updateWhatsAppDisplay();
+            showToast('Número de WhatsApp atualizado com sucesso!');
+        }
+
+        function updateWhatsAppDisplay() {
+            const display = document.getElementById('current-wa-display');
+            if (display) {
+                display.textContent = `WhatsApp ativo: +${state.whatsappNumber}`;
+            }
+        }
+
+        // Exportar Backup JSON
+        function exportCatalogBackup() {
+            const backupData = {
+                brand: "SF PRATAS",
+                exportedAt: new Date().toISOString(),
+                whatsappNumber: state.whatsappNumber,
+                products: state.products
+            };
+
+            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sf-pratas-catalogo-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Backup do catálogo exportado com sucesso!');
+        }
+
+        // Importar Backup JSON
+        function importCatalogBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data && Array.isArray(data.products)) {
+                        state.products = data.products;
+                        saveProductsToStorage();
+                        if (data.whatsappNumber) {
+                            state.whatsappNumber = data.whatsappNumber;
+                            localStorage.setItem('sf_pratas_wa', data.whatsappNumber);
+                            document.getElementById('wa-number-input').value = data.whatsappNumber;
+                            updateWhatsAppDisplay();
+                        }
+                        renderProducts();
+                        renderAdminProductList();
+                        showToast('Catálogo importado com sucesso!');
+                    } else {
+                        showToast('Arquivo de backup inválido.');
+                    }
+                } catch (err) {
+                    showToast('Erro ao ler o arquivo JSON.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // ==========================================
+        // 9. INICIALIZAÇÃO
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            updateWhatsAppDisplay();
+            renderAdminProductList();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
